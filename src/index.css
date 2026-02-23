@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables for Theming ── */
+:root {
+    --bg-primary: hsl(0, 0%, 2%);
+    --bg-secondary: hsl(0, 0%, 5%);
+    --bg-card: hsla(270, 10%, 8%, 0.6);
+    --bg-card-solid: hsl(270, 10%, 8%);
+    --bg-input: hsla(270, 10%, 10%, 0.7);
+    --text-primary: hsl(0, 0%, 100%);
+    --text-secondary: hsl(0, 0%, 75%);
+    --text-muted: hsl(0, 0%, 45%);
+    --border-subtle: hsla(270, 100%, 65%, 0.08);
+    --border-hover: hsla(270, 100%, 65%, 0.25);
+    --accent: hsl(270, 100%, 65%);
+    --accent-glow: hsla(270, 100%, 65%, 0.3);
+    --card-hover-shadow: hsla(270, 100%, 65%, 0.08);
+    --scrollbar-bg: hsl(0, 0%, 5%);
+    --grid-line: hsla(270, 100%, 50%, 0.03);
+    --marquee-text: hsla(270, 50%, 35%, 0.5);
+    --fade-bg: hsla(270, 10%, 8%, 1);
+    --skill-bar-bg: hsla(270, 20%, 20%, 0.5);
+}
+
+[data-theme="light"] {
+    --bg-primary: hsl(240, 20%, 97%);
+    --bg-secondary: hsl(240, 15%, 93%);
+    --bg-card: hsla(240, 20%, 95%, 0.8);
+    --bg-card-solid: hsl(240, 20%, 94%);
+    --bg-input: hsla(240, 15%, 92%, 0.9);
+    --text-primary: hsl(240, 20%, 10%);
+    --text-secondary: hsl(240, 10%, 30%);
+    --text-muted: hsl(240, 8%, 55%);
+    --border-subtle: hsla(270, 60%, 60%, 0.12);
+    --border-hover: hsla(270, 100%, 55%, 0.35);
+    --accent: hsl(270, 100%, 55%);
+    --accent-glow: hsla(270, 100%, 55%, 0.2);
+    --card-hover-shadow: hsla(270, 80%, 55%, 0.1);
+    --scrollbar-bg: hsl(240, 15%, 90%);
+    --grid-line: hsla(270, 60%, 60%, 0.06);
+    --marquee-text: hsla(270, 40%, 70%, 0.6);
+    --fade-bg: hsl(240, 20%, 94%);
+    --skill-bar-bg: hsla(270, 20%, 85%, 0.5);
+}
+
+/* ── Global Styles ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(270, 100%, 60%);
+}
+
+/* ── Animated gradient text ── */
+.gradient-text {
+    background: linear-gradient(135deg, hsl(270, 100%, 65%), hsl(290, 100%, 55%), hsl(310, 100%, 60%));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient 4s ease infinite;
+}
+
+.purple-text {
+    color: var(--accent);
+}
+
+@keyframes gradient {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ── Glow effects ── */
+.glow-purple {
+    box-shadow: 0 0 20px var(--accent-glow), 0 0 60px hsla(270, 100%, 65%, 0.1);
+}
+
+/* ── Glass card ── */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 32px var(--card-hover-shadow);
+}
+
+/* ── Grid background pattern ── */
+.grid-bg {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* ── Particles canvas ── */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="light"] .particles-container {
+    opacity: 0.3;
+}
+
+/* ── Section styles ── */
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Skill bar animation ── */
+.skill-bar {
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(270, 100%, 65%, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* ── Typing cursor ── */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: var(--accent);
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── Hero 3D Object ── */
+.hero-3d-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+@media (max-width: 768px) {
+    .hero-3d-container {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+.hero-orb {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid hsla(270, 100%, 65%, 0.15);
+    animation: orbRotate 10s linear infinite;
+}
+
+.hero-orb::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(270, 100%, 65%);
+    box-shadow: 0 0 16px hsl(270, 100%, 65%);
+}
+
+.hero-orb-2 {
+    inset: 30px;
+    border-color: hsla(280, 100%, 60%, 0.12);
+    animation: orbRotateReverse 8s linear infinite;
+}
+
+.hero-orb-2::before {
+    background: hsl(280, 100%, 60%);
+    box-shadow: 0 0 16px hsl(280, 100%, 60%);
+}
+
+.hero-orb-3 {
+    inset: 60px;
+    border-color: hsla(290, 100%, 55%, 0.1);
+    animation: orbRotate 6s linear infinite;
+}
+
+.hero-orb-3::before {
+    background: hsl(290, 100%, 55%);
+    box-shadow: 0 0 16px hsl(290, 100%, 55%);
+}
+
+.hero-core {
+    position: absolute;
+    inset: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsla(270, 100%, 65%, 0.2), hsla(270, 100%, 40%, 0.05));
+    box-shadow: 0 0 80px hsla(270, 100%, 65%, 0.15), inset 0 0 40px hsla(270, 100%, 65%, 0.1);
+}
+
+@keyframes orbRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbRotateReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* ── Theme transition for all themed elements ── */
+.theme-transition {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
