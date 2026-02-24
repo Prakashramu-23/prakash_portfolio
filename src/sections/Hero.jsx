@@ -138,7 +138,7 @@ export default function Hero() {
                             <ArrowDown size={16} />
                         </a>
                         <a
-                            href="#"
+                            href="https://drive.google.com/file/d/1hW34vOEHQLKwpnNi6Os9VDVe9ZKsS4WH/view?usp=drive_link"
                             className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-sm border border-gray-700 text-gray-300 hover:border-accent-purple/50 hover:text-white transition-all duration-300"
                         >
                             <Download size={16} />
@@ -246,3 +246,4 @@ export default function Hero() {
         </section>
     );
 }
+
